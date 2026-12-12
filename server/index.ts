@@ -1,5 +1,8 @@
 import express from 'express';
 import http from 'http';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { Server, Socket } from 'socket.io';
 import cors from 'cors';
 import {
@@ -1172,6 +1175,19 @@ function handleDisconnect(socket: Socket) {
   room.players[0].isHost = true;
   clearScribbleTimer(room);
   emitRoomState(room);
+}
+
+// Serve the Vite build in production (same origin as Socket.IO)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distPath = path.resolve(__dirname, '../dist');
+if (fs.existsSync(distPath)) {
+  app.use(express.static(distPath));
+  app.get('/{*spaPath}', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) {
+      return next();
+    }
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
 }
 
 server.listen(PORT, () => {
