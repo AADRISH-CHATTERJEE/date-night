@@ -31,6 +31,7 @@ import {
 } from '../src/data/jinxRacks.js';
 
 const PORT = Number(process.env.PORT) || 4010;
+const HOST = '0.0.0.0';
 
 const app = express();
 app.use(cors());
@@ -1190,6 +1191,10 @@ if (fs.existsSync(distPath)) {
   });
 }
 
-server.listen(PORT, () => {
-  console.log(`Date Night realtime server running on http://localhost:${PORT}`);
+// Render requires binding to 0.0.0.0 and PORT; keep-alive must outlive the edge proxy.
+server.keepAliveTimeout = 120_000;
+server.headersTimeout = 125_000;
+
+server.listen(PORT, HOST, () => {
+  console.log(`Date Night realtime server running on http://${HOST}:${PORT}`);
 });

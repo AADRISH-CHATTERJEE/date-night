@@ -8,12 +8,12 @@
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite",
     "build": "vite build",
-    "start": "tsx server/index.ts",
+    "start": "node ./node_modules/tsx/dist/cli.mjs server/index.ts",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22 <25"
   },
   "keywords": [],
   "type": "module",
