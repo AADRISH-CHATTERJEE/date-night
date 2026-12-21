@@ -81,6 +81,11 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
       path: '/socket.io',
       transports: ['polling', 'websocket'],
       autoConnect: true,
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 800,
+      reconnectionDelayMax: 4000,
+      timeout: 20000,
     });
     socketRef.current = socket;
 

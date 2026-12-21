@@ -1197,4 +1197,13 @@ server.headersTimeout = 125_000;
 
 server.listen(PORT, HOST, () => {
   console.log(`Date Night realtime server running on http://${HOST}:${PORT}`);
+
+  // Free Render instances sleep after 15 idle minutes; inbound health pings keep it awake.
+  const externalUrl = process.env.RENDER_EXTERNAL_URL;
+  if (externalUrl) {
+    const ping = () => {
+      fetch(`${externalUrl.replace(/\/$/, '')}/api/health`).catch(() => {});
+    };
+    setInterval(ping, 10 * 60 * 1000);
+  }
 });
